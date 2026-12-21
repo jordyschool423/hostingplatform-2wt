@@ -3,8 +3,8 @@ services:
     container_name: filesystem
     build: .
     volumes:
-      - test:/srv/sites
+      - website-files:/srv/sites
     ports:
-      - 2222:22
+      - 127.0.0.1:2222:22
 volumes:
-  test:
+  website-files:
