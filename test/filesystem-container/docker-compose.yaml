@@ -3,6 +3,6 @@ services:
     container_name: filesystem-container
     build: .
     volumes:
-      - /home/bart/test:/filesystem
+      - test:/srv/sites
     ports:
       - 81:22
