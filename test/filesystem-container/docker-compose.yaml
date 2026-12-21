@@ -1,5 +1,8 @@
 services:
   filesystem:
-    image: alpine:latest
+    container_name: filesystem-container
+    build: .
     volumes:
-      - /test:/filesystem
+      - /home/bart/test:/filesystem
+    ports:
+      - 81:22
