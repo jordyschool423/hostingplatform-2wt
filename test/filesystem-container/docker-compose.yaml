@@ -1,8 +1,10 @@
 services:
   filesystem:
-    container_name: filesystem-container
+    container_name: filesystem
     build: .
     volumes:
       - test:/srv/sites
     ports:
-      - 81:22
+      - 2222:22
+volumes:
+  test:
