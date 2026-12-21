@@ -1,0 +1,5 @@
+services:
+  filesystem:
+    image: alpine:latest
+    volumes:
+      - /test:/filesystem
