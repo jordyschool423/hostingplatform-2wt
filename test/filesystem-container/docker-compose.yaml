@@ -1,0 +1,10 @@
+services:
+  filesystem:
+    container_name: filesystem
+    build: .
+    volumes:
+      - website-files:/srv/sites
+    ports:
+      - 127.0.0.1:2222:22
+volumes:
+  website-files:
