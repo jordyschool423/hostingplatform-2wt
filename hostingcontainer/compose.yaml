@@ -1,0 +1,7 @@
+services:
+  webserver:
+    image: test2
+    volumes:
+    - ./project:/usr/share/nginx/html/
+    ports: 
+    - 8081:8081
