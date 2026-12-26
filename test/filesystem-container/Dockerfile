@@ -14,4 +14,6 @@ RUN chmod 750 /srv/sites/site1/www
 RUN echo 'site1:*' | chpasswd -e
 COPY ./config/sshd_config /etc/ssh/sshd_config
 RUN chmod 644 /etc/ssh/sshd_config
+COPY ./scripts/add-user.sh /usr/local/bin/add-user.sh
+RUN chmod 700 /usr/local/bin/add-user.sh
 CMD [ "/usr/sbin/sshd", "-D" ,"-e" ]
