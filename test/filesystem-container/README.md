@@ -3,7 +3,7 @@
 Prototype van de SFTP-fileserver voor het API-gestuurde PHP/MySQL-hostingplatform (SKIL2.1, Thomas More Geel — demo 8 januari 2027).  
 Onderdeel van **Bart** (webserver filesystem / fileserver).
 
-*Laatst bijgewerkt: 21 december 2026*
+*Laatst bijgewerkt: 26 december 2026*
 
 ---
 
@@ -29,7 +29,7 @@ filesystem-container/
 ├── Dockerfile              # Bouwt het Alpine + OpenSSH image en zet testgebruiker/rechten klaar
 ├── docker-compose.yaml     # Start de service 'filesystem' met named volume en lokale poortmapping
 ├── config/
-│   └── sshd_config         # Aangemaakt (nog in te vullen — zie Stap 3c)
+│   └── sshd_config         # Geharde OpenSSH-config (alleen ed25519, public keys, internal-sftp + chroot op %u)
 ├── keys/
 │   └── site1.pub           # Public key van testgebruiker site1 (private key blijft buiten de repo in ~/.ssh/)
 └── README.md               # Deze documentatie
@@ -58,6 +58,11 @@ Opslag gebeurt onder `/srv/sites/` (conform Linux FHS: `/srv` = *service data*).
 * Aangemaakt met `adduser -D -H -s /sbin/nologin site1`: geen interactieve shell, geen overbodige `/home/site1`.
 * Accountstatus in `/etc/shadow` gezet van `!` (gelocked — blokkeert op Alpine ook SSH-keys) naar `*` (wachtwoord uitgeschakeld, maar SSH-key login toegestaan) via `echo 'site1:*' | chpasswd -e` (zonder extra pakket zoals `shadow`/`usermod`).
 
+### 4. Geharde OpenSSH-config (`config/sshd_config`)
+* **Identiteit & authenticatie:** alleen `ed25519` host key, geen root-login (`PermitRootLogin no`), geen wachtwoorden of keyboard-interactive (`PasswordAuthentication no`, `KbdInteractiveAuthentication no`, `PermitEmptyPasswords no`), public keys uit `/etc/ssh/authorized_keys/%u` met `StrictModes yes`.
+* **Geen shell of forwarding:** `AllowTcpForwarding no`, `AllowAgentForwarding no`, `X11Forwarding no`, `PermitTunnel no`, `PermitTTY no`.
+* **SFTP-only chroot:** globaal `Subsystem sftp internal-sftp`, `ChrootDirectory /srv/sites/%u` en `ForceCommand internal-sftp`, zodat elke nieuwe gebruiker automatisch geïsoleerd wordt zonder `sshd_config` te hoeven aanpassen.
+
 ---
 
 ## Handige commando's tijdens ontwikkelen
@@ -77,8 +82,8 @@ Opslag gebeurt onder `/srv/sites/` (conform Linux FHS: `/srv` = *service data*).
 - [x] **Stap 2:** `sshd` als PID 1 in Docker Compose met alleen poort 22 (`127.0.0.1:2222:22`); container blijft draaien.
 - [x] **Stap 3a:** Testgebruiker `site1` zonder shell/home + chroot-mappenstructuur en permissies op named volume.
 - [x] **Stap 3b:** `ed25519` gebruikerskey gegenereerd op host, alleen `.pub` in `/etc/ssh/authorized_keys/site1`, account op `*` in `/etc/shadow`.
-- [ ] **Stap 3c:** `config/sshd_config` invullen (alleen `ed25519`, geen root, geen wachtwoorden, geen forwarding, `AuthorizedKeysFile /etc/ssh/authorized_keys/%u`, `internal-sftp` + `ChrootDirectory /srv/sites/%u`), kopiëren in `Dockerfile` en testen met `sshd -t`.
-- [ ] **Stap 4:** Vanaf de host verbinden via `sftp` als `site1` en bewijzen dat uploaden in `www` werkt én uitbreken uit de chroot of een shell openen niet lukt.
+- [x] **Stap 3c:** `config/sshd_config` invullen (alleen `ed25519`, geen root, geen wachtwoorden, geen forwarding, `AuthorizedKeysFile /etc/ssh/authorized_keys/%u`, `internal-sftp` + `ChrootDirectory /srv/sites/%u`), kopiëren in `Dockerfile` en testen met `sshd -t`.
+- [x] **Stap 4:** Vanaf de host verbinden via `sftp` als `site1` en bewijzen dat uploaden in `www` werkt én uitbreken uit de chroot of een shell openen niet lukt.
 - [ ] **Stap 5:** Tweede gebruiker (`site2`) aanmaken — direct via een eerste eigen aanmaakscriptje — en isolatie tussen `site1` en `site2` bewijzen.
 - [ ] **Stap 6:** Opschonen voor definitief image (Alpine-versie pinnen, overbodige `apk update --no-cache` weghalen, nagaan of `openssh-server` + `openssh-sftp-server` volstaat i.p.v. heel `openssh`, `.gitignore` voor testkeys indien gewenst).
 
@@ -88,4 +93,5 @@ Opslag gebeurt onder `/srv/sites/` (conform Linux FHS: `/srv` = *service data*).
 
 * **Dynamische provisioning (met Daan's API):** zodra `site1` en `site2` bewezen zijn, de gebruikers- en map-aanmaak gieten in een herbruikbaar script dat door de API aangeroepen kan worden (gekoppeld aan Mathias' 3rd-party auth op de API-laag).
 * **Koppeling met webserver (met Jordy):** afspreken hoe de webserver het named volume `website-files` aankoppelt (bv. read-only `:ro` en via groepsrechten).
+* **Persistentie bij container-herbouw:** `/srv/sites` staat al op het named volume `website-files`, maar de SSH host key en dynamisch aangemaakte gebruikers (met vaste UID's + public keys) leven nu nog in de containerlaag. Voor de definitieve versie vastleggen via een klein state-volume of synchronisatie vanuit de API/database bij opstarten (`entrypoint.sh`), zodat UID's op `website-files` en de server-identiteit behouden blijven.
 * **Backup-strategie:** sitebestanden (volume `website-files`) en MariaDB `.sql`-dumps periodiek back-uppen op een aparte locatie buiten schrijfrechten van SFTP-gebruikers.
