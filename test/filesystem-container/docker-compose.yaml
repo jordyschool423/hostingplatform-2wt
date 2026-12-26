@@ -1,6 +1,5 @@
 services:
   filesystem:
-    container_name: filesystem
     build: .
     volumes:
       - website-files:/srv/sites
