@@ -12,4 +12,6 @@ RUN chmod 644 /etc/ssh/authorized_keys/site1
 RUN chown site1:site1 /srv/sites/site1/www
 RUN chmod 750 /srv/sites/site1/www
 RUN echo 'site1:*' | chpasswd -e
+COPY ./config/sshd_config /etc/ssh/sshd_config
+RUN chmod 644 /etc/ssh/sshd_config
 CMD [ "/usr/sbin/sshd", "-D" ,"-e" ]
