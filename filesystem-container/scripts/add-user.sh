@@ -15,7 +15,7 @@ chmod 750 "/srv/sites/$USERNAME/www"
 echo "$USERNAME:*" | chpasswd -e >/dev/null 2>&1
 
 # User persistent aanmaken in users.db die ook in het named volume komen.
-
+echo "$USERNAME:$(id -u "$USERNAME")" >> /var/lib/sftp-state/users.db
 
 # Laten weten aan gebruiker/API dat script gelukt is.
 echo "gebruiker $USERNAME is aangemaakt!"
