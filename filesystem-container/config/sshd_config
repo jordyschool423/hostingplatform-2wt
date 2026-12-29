@@ -1,11 +1,11 @@
 # Netwerk & server-identiteit
 Port 22
-HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /var/lib/sftp-state/host_keys/ssh_host_ed25519_key
 
 # Authenticatie (alleen SSH public keys, geen root, geen wachtwoorden)
 PermitRootLogin no
 PubkeyAuthentication yes
-AuthorizedKeysFile /etc/ssh/authorized_keys/%u
+AuthorizedKeysFile /var/lib/sftp-state/authorized_keys/%u
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 PermitEmptyPasswords no

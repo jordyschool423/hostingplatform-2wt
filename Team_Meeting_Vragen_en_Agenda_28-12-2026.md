@@ -144,5 +144,3 @@ bijgewerkt: 2026-12-28
 - [[Research_EU_Authenticatieplatform_OAuth_OIDC]] — Werkdossier Auth/IdP
 
 ---
-
-*Laatst bewerkt door AI op: 2026-12-28 20:35*

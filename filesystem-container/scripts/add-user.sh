@@ -8,11 +8,14 @@ PUBKEY="$2"
 # User aanmaken en mappenstructuur + chroot aanmaken + rechten goed zetten.
 adduser -D -H -s /sbin/nologin "$USERNAME"
 mkdir -p "/srv/sites/$USERNAME/www"
-echo "$PUBKEY" > "/etc/ssh/authorized_keys/$USERNAME"
-chmod 644 "/etc/ssh/authorized_keys/$USERNAME"
+echo "$PUBKEY" > "/var/lib/sftp-state/authorized_keys/$USERNAME"
+chmod 644 "/var/lib/sftp-state/authorized_keys/$USERNAME"
 chown "$USERNAME:$USERNAME" "/srv/sites/$USERNAME/www"
 chmod 750 "/srv/sites/$USERNAME/www"
 echo "$USERNAME:*" | chpasswd -e >/dev/null 2>&1
+
+# User persistent aanmaken in users.db die ook in het named volume komen.
+
 
 # Laten weten aan gebruiker/API dat script gelukt is.
 echo "gebruiker $USERNAME is aangemaakt!"
