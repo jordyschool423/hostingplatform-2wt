@@ -4,7 +4,7 @@ set -eu # Stopt bij een fout of lege variabelen.
 # Variabelen aanmaken.
 USERNAME="$1"
 PUBKEY="$2"
-WEBSERVER_GID="${WEBSERVER_GID:-40000}
+WEBSERVER_GID="${WEBSERVER_GID:-40000}"
 
 # User aanmaken en mappenstructuur + chroot aanmaken + rechten goed zetten.
 adduser -D -H -s /sbin/nologin "$USERNAME"
