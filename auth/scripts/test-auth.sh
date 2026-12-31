@@ -1,7 +1,7 @@
 #!/bin/sh
 # Test Keycloak + de voorbeeld-API. Beide moeten draaien. Uitvoeren vanuit de map auth.
 set -eu
-. ./.env
+eval "$(tr -d "\r" < .env)"   # ook met Windows-regeleinden
 API="${API_URL:-http://localhost:8000}"
 SITE="test$(date +%s)"
 FAIL=0
