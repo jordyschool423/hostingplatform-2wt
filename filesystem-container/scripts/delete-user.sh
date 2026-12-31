@@ -13,4 +13,4 @@ rm -f "/var/lib/sftp-state/authorized_keys/$USERNAME"
 sed -i "/^${USERNAME}:/d" /var/lib/sftp-state/users.db
 
 # Feedback als het script geslaagd is
-echo "$USERNAME is deleted succesfully!"
+echo "$USERNAME is deleted successfully!"
