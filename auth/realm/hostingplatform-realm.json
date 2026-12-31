@@ -1,0 +1,113 @@
+{
+  "realm": "hostingplatform",
+  "enabled": true,
+  "displayName": "Hostingplatform",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 900,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Ziet en beheert alle sites"
+      },
+      {
+        "name": "developer",
+        "description": "Beheert enkel eigen sites"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "hosting-api",
+      "name": "Platform-API",
+      "enabled": true,
+      "bearerOnly": true
+    },
+    {
+      "clientId": "hosting-cli",
+      "name": "Postman, curl en TUI",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "attributes": {
+        "oauth2.device.authorization.grant.enabled": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience-hosting-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "hosting-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "username": "demo-admin",
+      "enabled": true,
+      "email": "demo-admin@example.com",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_ADMIN_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "username": "student-a",
+      "enabled": true,
+      "email": "student-a@example.com",
+      "emailVerified": true,
+      "firstName": "Student A",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_STUDENT_A_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "developer"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "username": "student-b",
+      "enabled": true,
+      "email": "student-b@example.com",
+      "emailVerified": true,
+      "firstName": "Student B",
+      "lastName": "Demo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_STUDENT_B_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "developer"
+      ]
+    }
+  ]
+}
