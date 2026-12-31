@@ -21,4 +21,4 @@ PermitTTY no
 # Alleen SFTP binnen eigen chroot per gebruiker
 Subsystem sftp internal-sftp
 ChrootDirectory /srv/sites/%u
-ForceCommand internal-sftp -u 0027
+ForceCommand internal-sftp -u 0007
