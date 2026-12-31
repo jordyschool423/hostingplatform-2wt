@@ -6,6 +6,8 @@ services:
       - sftp-state:/var/lib/sftp-state
     ports:
       - 127.0.0.1:2222:22
+    environment:
+      - WEBSERVER_GID=40000
 volumes:
   website-files:
   sftp-state:
